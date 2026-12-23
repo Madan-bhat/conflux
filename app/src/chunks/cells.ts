@@ -84,8 +84,8 @@ export function soleOwner(job: Job): IfaceProgress | null {
 
 export const CHUNK_COLORS = {
   pending: "#27272A",
-  done: "#D4D4D8",
-  fresh: "#FAFAFA",
+  done: "#3DFF86",
+  fresh: "#C8FFD9",
   active: "#FAFAFA",
   wifi: "#93B4E8",
   ethernet: "#A6D4BC",

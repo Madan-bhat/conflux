@@ -755,7 +755,7 @@ dependencies = [
 
 [[package]]
 name = "conflux-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "conflux-engine",
@@ -767,7 +767,7 @@ dependencies = [
 
 [[package]]
 name = "conflux-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "conflux-engine",
  "librqbit",
@@ -783,7 +783,7 @@ dependencies = [
 
 [[package]]
 name = "conflux-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytes",
  "conflux-testserver",
@@ -809,7 +809,7 @@ dependencies = [
 
 [[package]]
 name = "conflux-testserver"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "sha2 0.10.9",

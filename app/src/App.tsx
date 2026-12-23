@@ -119,6 +119,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    function fitInspector() {
+      const sidebar = window.innerWidth < 1100 ? 188 : 216;
+      const room = window.innerWidth - sidebar - 320;
+      const cap = window.innerWidth >= 1600 ? 720 : 560;
+      setInspectorWidth((width) => Math.max(320, Math.min(width, Math.max(320, room), cap)));
+    }
+    fitInspector();
+    window.addEventListener("resize", fitInspector);
+    return () => window.removeEventListener("resize", fitInspector);
+  }, []);
+
+  useEffect(() => {
     savePrefs(prefs);
   }, [prefs]);
 

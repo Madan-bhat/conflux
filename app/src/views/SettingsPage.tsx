@@ -28,7 +28,7 @@ export function SettingsPage({
                 Configure default folders, multi-network bonding, and transfer behavior.
               </p>
             </div>
-            <div className="inline" style={{ gap: 12 }}>
+            <div className="settings-actions">
               <span className="mono faint" style={{ fontSize: 11 }}>{saved}</span>
               <button
                 type="button"
@@ -106,7 +106,7 @@ export function SettingsPage({
                 <div className="pref-row">
                   <div className="pref-copy">
                     <b>Monochrome chunk matrix</b>
-                    <small>Render completed chunks in muted grey with a crisp white flash on completion</small>
+                    <small>Render completed chunks in green with a soft flash on completion</small>
                   </div>
                   <div className="inline">
                     <span className={prefs.monochromeMap ? "switch-state on" : "switch-state"}>

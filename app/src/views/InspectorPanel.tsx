@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { call } from "../api";
 import { CHUNK_COLORS, countsFor, hexEnd, soleOwner, type CellInfo } from "../chunks/cells";
 import { ChunkCanvas } from "../components/ChunkCanvas";
+import { ChunkSphere } from "../components/ChunkSphere";
 import { ChunkStrip } from "../components/ChunkStrip";
 import { ModeSwitch } from "../components/ModeSwitch";
 import {
@@ -77,6 +78,7 @@ export function InspectorPanel({
 
   const [localMono, setLocalMono] = useState(monochrome);
   const [density, setDensity] = useState<1024 | 4096 | 8192>(4096);
+  const [chunkView, setChunkView] = useState<"sphere" | "map">("sphere");
   const [cell, setCell] = useState<CellInfo | null>(null);
   const [laneFilter, setLaneFilter] = useState<LaneFilter>("all");
   const [openLane, setOpenLane] = useState<number | null>(null);
@@ -105,7 +107,8 @@ export function InspectorPanel({
   useEffect(() => {
     function onMove(event: MouseEvent) {
       if (!dragging.current) return;
-      const next = Math.min(860, Math.max(380, window.innerWidth - event.clientX));
+      const cap = window.innerWidth >= 1600 ? 720 : 560;
+      const next = Math.min(cap, Math.max(320, window.innerWidth - event.clientX));
       onResize(next);
     }
     function onUp() {
@@ -322,16 +325,26 @@ export function InspectorPanel({
 
         {tab === "chunks" && (
           <div className="inspector-stack">
-            <div className="panel-card-head">
-              <ModeSwitch
-                value={String(density) as "1024" | "4096" | "8192"}
-                options={[
-                  { id: "1024", label: "1024" },
-                  { id: "4096", label: "4096" },
-                  { id: "8192", label: "8192" },
-                ]}
-                onChange={(v) => setDensity(Number(v) as 1024 | 4096 | 8192)}
-              />
+            <div className="panel-card-head chunk-toolbar">
+              <div className="inline">
+                <ModeSwitch
+                  value={chunkView}
+                  options={[
+                    { id: "sphere", label: "Sphere" },
+                    { id: "map", label: "Map" },
+                  ]}
+                  onChange={setChunkView}
+                />
+                <ModeSwitch
+                  value={String(density) as "1024" | "4096" | "8192"}
+                  options={[
+                    { id: "1024", label: "1024" },
+                    { id: "4096", label: "4096" },
+                    { id: "8192", label: "8192" },
+                  ]}
+                  onChange={(v) => setDensity(Number(v) as 1024 | 4096 | 8192)}
+                />
+              </div>
               <label className="inline mono-check">
                 <input
                   type="checkbox"
@@ -342,15 +355,26 @@ export function InspectorPanel({
               </label>
             </div>
 
-            <div className="inspector-matrix-wrap">
-              <ChunkCanvas
-                job={job}
-                cells={density}
-                monochrome={localMono}
-                activeColor={activeHex}
-                colorDone={owner ? colorDone : undefined}
-                onInspect={setCell}
-              />
+            <div className={chunkView === "sphere" ? "inspector-matrix-wrap sphere" : "inspector-matrix-wrap"}>
+              {chunkView === "sphere" ? (
+                <ChunkSphere
+                  job={job}
+                  cells={density}
+                  monochrome={localMono}
+                  activeColor={activeHex}
+                  colorDone={owner ? colorDone : undefined}
+                  onInspect={setCell}
+                />
+              ) : (
+                <ChunkCanvas
+                  job={job}
+                  cells={density}
+                  monochrome={localMono}
+                  activeColor={activeHex}
+                  colorDone={owner ? colorDone : undefined}
+                  onInspect={setCell}
+                />
+              )}
             </div>
 
             <div className="panel-card-head" style={{ marginBottom: 0 }}>

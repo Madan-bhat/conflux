@@ -19,7 +19,7 @@ import type { MouseEvent, RefObject } from "react";
 import { useState } from "react";
 import { call } from "../api";
 import { CHUNK_COLORS } from "../chunks/cells";
-import { ChunkCanvas } from "../components/ChunkCanvas";
+import { ChunkSphere } from "../components/ChunkSphere";
 import { ChunkStrip } from "../components/ChunkStrip";
 import {
   activeChunks,
@@ -362,9 +362,9 @@ function DownloadRow({
       {expanded && (
         <div className="dl-expand">
           <div className="dl-expand-map">
-            <ChunkCanvas
+            <ChunkSphere
               job={job}
-              cells={240}
+              cells={720}
               monochrome={monochrome}
               activeColor={activeHex}
               compact
