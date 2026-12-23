@@ -1,0 +1,32 @@
+Conflux
+=======
+
+Copyright (c) 2026 Conflux contributors
+Licensed under the MIT License. See LICENSE.
+
+This project is an original implementation. It does not vendor, fork, or
+redistribute source from the reference repositories listed below.
+
+Reference projects (audited, not copied)
+---------------------------------------
+
+Plexo — https://github.com/anmolkapil/plexo
+  MIT License, Copyright (c) 2026 Anmol Kapil
+  Multi-network bandwidth aggregation, Electron/TypeScript.
+
+Prism Download Manager — https://github.com/FortoGraphy/prism-download-manager
+  MIT License, Copyright (c) 2026 Jan Sechovec and Prism contributors
+  Dynamic multi-connection download acceleration, Rust + Tauri 2.
+
+Both licenses permit reuse of source with attribution. Conflux still implements
+its own engine so the production runtime can stay Rust + Tauri without Electron
+or Node.js, and so license notices stay unambiguous.
+
+If a later change copies or adapts source from either project, that file must
+carry the original copyright notice and the MIT permission notice.
+
+Third-party crates keep their own licenses. See Cargo.lock and crate metadata.
+
+librqbit — https://github.com/ikatson/rqbit
+  Apache License 2.0
+  Used by the desktop app for BitTorrent downloads.
